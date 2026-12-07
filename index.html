@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ค้นหาสินค้า eBay | Listing Scout</title>
+  <title>ค้นหาสินค้า eBay</title>
   <style>
     :root {
       color-scheme: light;
-      --text: #202923;
-      --muted: #526059;
-      --line: #d9e1db;
-      --paper: #f7f8f5;
-      --accent: #235c45;
-      --accent-dark: #174231;
+      --text: #232321;
+      --muted: #585751;
+      --line: #dedbd3;
+      --paper: #faf9f6;
+      --accent: #254d78;
+      --accent-dark: #193754;
     }
 
     * { box-sizing: border-box; }
@@ -24,19 +24,18 @@
       font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
-    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
     .shell { width: min(100% - 48px, 960px); margin-inline: auto; }
-    .brand { padding-block: 16px; font-size: 17px; font-weight: 700; }
-    .brand span { color: var(--accent); }
-    main.shell { padding-block: 44px 64px; }
+    main.shell { padding-block: clamp(36px, 8vw, 96px) 64px; }
+    .lookup { max-width: 680px; margin-inline: auto; }
+    .result-wrap:not(:empty) { border-top: 1px solid var(--line); padding-top: 24px; }
     h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 36px); line-height: 1.3; }
-    .intro p { margin: 0 0 22px; color: var(--muted); }
 
-    .search { display: flex; gap: 8px; }
+    .search label { display: block; margin: 18px 0 7px; font-weight: 600; }
+    .search-row { display: flex; gap: 8px; }
     .search input {
       flex: 1;
       min-width: 0;
-      border: 1px solid #aab7ae;
+      border: 1px solid #aaa79f;
       border-radius: 6px;
       background: #fff;
       padding: 11px 13px;
@@ -109,7 +108,7 @@
     .visit {
       display: inline-block;
       margin-top: 16px;
-      border: 1px solid #aab7ae;
+      border: 1px solid #aaa79f;
       border-radius: 6px;
       padding: 8px 12px;
       color: var(--accent-dark);
@@ -130,21 +129,22 @@
   <script src="/client.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="shell brand">Listing <span>Scout</span></div>
-  </header>
   <main class="shell">
-    <div class="intro">
-      <h1>ค้นหาสินค้า eBay</h1>
-      <p id="search-help">วางลิงก์หน้าสินค้าหรือกรอกหมายเลขสินค้า</p>
+    <div class="lookup">
+      <div class="intro">
+        <h1>ค้นหาสินค้า eBay</h1>
+      </div>
+      <form class="search" role="search">
+        <label for="item-query">ลิงก์หรือหมายเลขสินค้า eBay</label>
+        <div class="search-row">
+          <input id="item-query" name="input"
+            placeholder="เช่น 235839295709"
+            autocomplete="off" spellcheck="false" maxlength="2048" required>
+          <button type="submit">ค้นหา</button>
+        </div>
+      </form>
+      <p id="status" role="status"></p>
     </div>
-    <form class="search" role="search">
-      <input name="input" aria-label="ลิงก์หรือหมายเลขสินค้า eBay"
-        aria-describedby="search-help" placeholder="https://www.ebay.com/itm/…"
-        spellcheck="false" maxlength="2048" required>
-      <button type="submit">ค้นหา</button>
-    </form>
-    <p id="status" role="status"></p>
     <section class="result-wrap" id="result" aria-label="รายละเอียดสินค้า"></section>
   </main>
 </body>
